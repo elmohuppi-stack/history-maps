@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+dist/
+build/
+.env
+.env.*
+
+# Rohdaten-Downloads (groß, reproduzierbar über scripts/ingest)
+data/raw/
+!data/raw/manifest.json
+*.tif
+*.tiff
+*.gz
+
+# Tiles & Zwischenergebnisse der Pipeline
+.cache/
+*.mbtiles
