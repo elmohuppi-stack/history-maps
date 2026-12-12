@@ -1,0 +1,28 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "cliopatria",
+  "type": "dataset",
+  "title": "Cliopatria – A geospatial database of world-wide political entities from 3400 BCE to 2024 CE",
+  "maintainers": ["James S. Bennett", "Erin Mutch", "Andrew Toleffson", "Peter Turchin"],
+  "citation": "Bennett, J. S., Mutch, E., Toleffson, A., et al. (2025). Cliopatria – A geospatial database of world-wide political entities from 3400 BCE to 2024 CE. Scientific Data 12.",
+  "doi": "10.1038/s41597-025-04516-9",
+  "releasedYear": 2025,
+  "url": "https://doi.org/10.1038/s41597-025-04516-9",
+  "licenseSpdx": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "commercialUse": "yes",
+  "attributionRequired": true,
+  "copyleftData": false,
+  "attribution": "Politische Gebilde: Cliopatria (Bennett, Mutch, Turchin et al., 2025), CC BY 4.0",
+  "usage": "app",
+  "layers": ["polity-areas"],
+  "limits": [
+    "Zeitdichte ungleichmäßig – teils Jahrhunderte zwischen Zeitpunkten",
+    "Grenzen antiker und prämoderner Reiche sind anachronistische Linien",
+    "Namenszuordnung und Staatsbegriff sind interpretierungsbedürftig"
+  ],
+  "verified": false,
+  "accessed": "2026-12-12",
+  "verificationNote": "CC BY 4.0 zwei Mal belegt: Crossref-Lizenzmetadaten des Artikels (creativecommons.org/licenses/by/4.0, content-version vor) und die WhenAtlas-Datenseite. NICHT geprüft: die Lizenz der eigentlichen Shapefiles/GeoJSON am Download-Speicher. Achtung Namens-Kollision – die GitHub-Organisation 'ClioPatria' ist eine Prolog-RDF-Plattform und hat mit diesem Datensatz nichts zu tun.",
+  "notes": "Vor Release der App Download-Speicher (OSF-Projekt, Preprint 10.31235/osf.io/24wd6) ausfindig machen und Lizenz dort dokumentieren. Bis dahin gilt dieser Eintrag als bedingt vertrauenswürdig."
+}

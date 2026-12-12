@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "gbif",
+  "type": "api",
+  "title": "GBIF – Occurrence-Daten (Fossilbelege der Gattung Homo)",
+  "maintainers": ["GBIF Secretariat"],
+  "url": "https://www.gbif.org",
+  "dataUrl": "https://api.gbif.org/v1/occurrence/search",
+  "licenseSpdx": "varies",
+  "licenseUrl": "https://www.gbif.org/terms",
+  "commercialUse": "conditional",
+  "attributionRequired": true,
+  "copyleftData": false,
+  "attribution": "Fossilfundorte: GBIF (gbif.org), Lizenzen je Datensatz",
+  "usage": "private-research",
+  "limits": [
+    "Die Lizenz hängt am einzelnen Datensatz (CC0 bis CC BY, teils restricted) – nicht am Dienst",
+    "Fundort-Koordinaten sind teils generalisiert oder mit Unsicherheit behaftet",
+    "Vollständige Treffermengen erfordern den Download-Endpoint, nicht die Suche"
+  ],
+  "verified": false,
+  "notes": "licenseSpdx = varies, weil jede occurrence ein eigenes rights-Feld trägt. Für die App heißt das: nur CC0/CC-BY-Treffer übernehmen und die Zitierkette (datasetKey + Publishing license) pro Fund in data/evidence/ mitschreiben. Vor dem ersten Import die Nutzungsbedingungen und die Zitier-Empfehlung von GBIF am Original prüfen; die Abfragebasis (taxonKey für Homo, basisOfRecord=FOSSIL_RECORD) wurde in dieser Sitzung nicht gegen die API verifiziert."
+}

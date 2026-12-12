@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elmohuppi-stack/history-maps/schema/dataset-license.schema.json",
+  "title": "Datensatz-Lizenz",
+  "description": "Ein Eintrag in data/licenses/: ein Fremd-Datensatz mit Lizenz, Verifikationsstand und Nutzungsbedingungen. id muss dem Dateinamen ohne Endung entsprechen.",
+  "type": "object",
+  "required": ["id", "type", "title", "url", "licenseSpdx", "licenseUrl", "commercialUse", "usage", "attribution", "verified"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "type": { "type": "string", "enum": ["dataset", "api", "basemap", "model", "gazetteer"] },
+    "title": { "type": "string", "minLength": 1 },
+    "maintainers": { "type": "array", "items": { "type": "string" } },
+    "citation": { "type": "string", "description": "Zitierform, wie sie die Quelle wünscht." },
+    "doi": { "type": "string", "pattern": "^10\\.[0-9.]+/.+" },
+    "version": { "type": "string" },
+    "releasedYear": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+    "url": { "type": "string", "format": "uri" },
+    "dataUrl": { "type": "string", "format": "uri" },
+    "licenseSpdx": {
+      "type": "string",
+      "enum": ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "CC-BY-ND-4.0", "ODbL-1.0", "OGL-UK-3.0", "GPL-3.0-only", "GPL-3.0-or-later", "BSD-3-Clause", "MIT", "Apache-2.0", "proprietary", "varies"]
+    },
+    "licenseUrl": { "type": "string", "format": "uri" },
+    "commercialUse": { "type": "string", "enum": ["yes", "no", "conditional", "unknown"] },
+    "attributionRequired": { "type": "boolean", "default": true },
+    "shareAlike": { "type": "boolean", "default": false },
+    "noDerivatives": { "type": "boolean", "default": false },
+    "nonCommercialOnly": { "type": "boolean", "default": false },
+    "copyleftData": {
+      "type": "boolean",
+      "default": false,
+      "description": "true, wenn abgeleitete Geometrien die Lizenz des Ursprungswerks tragen (bei historischen Atlanten der Regelfall)."
+    },
+    "attribution": { "type": "string", "minLength": 1, "description": "Kurze Namenszeile für Karte und Impressum." },
+    "usage": { "type": "string", "enum": ["app", "private-research", "blocked", "unused"] },
+    "layers": { "type": "array", "items": { "type": "string" } },
+    "limits": { "type": "array", "items": { "type": "string" } },
+    "verified": { "type": "boolean", "default": false, "description": "true, sobald die Lizenz am Original geprüft wurde – nicht anhand eines Sekundärzitats." },
+    "accessed": { "type": "string", "format": "date" },
+    "verificationNote": { "type": "string" },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "verified": { "const": true } } },
+      "then": { "required": ["accessed"] }
+    },
+    {
+      "if": { "properties": { "usage": { "const": "app" } } },
+      "then": { "required": ["layers"] }
+    },
+    {
+      "if": { "properties": { "licenseSpdx": { "const": "varies" } } },
+      "then": { "required": ["notes"] }
+    }
+  ]
+}

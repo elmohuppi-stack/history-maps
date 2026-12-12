@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "openhistoricalmap",
+  "type": "dataset",
+  "title": "OpenHistoricalMap",
+  "maintainers": ["OpenHistoricalMap Contributors"],
+  "url": "https://www.openhistoricalmap.org",
+  "dataUrl": "https://ohm.openhistoricalmap.org",
+  "licenseSpdx": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "commercialUse": "yes",
+  "attributionRequired": false,
+  "copyleftData": false,
+  "attribution": "Historische Geometrien: OpenHistoricalMap.org (CC0)",
+  "usage": "app",
+  "layers": ["small-territories-germany", "historic-places", "streets"],
+  "limits": [
+    "Deckung folgt der Community – Europa dicht, andere Regionen lückenhaft",
+    "Zeitattribute erfordern eigene Konvention (start_date/end_date, start_decdate/end_decdate)",
+    "Qualität schwankt wie bei jedem Community-Projekt"
+  ],
+  "verified": true,
+  "accessed": "2026-12-12",
+  "verificationNote": "Organisationsprofil auf GitHub: 'dedicated to the public domain'. Zusätzlich geprüft: das CC0-lizenzierte Plugin maplibre-gl-dates (npm: @openhistoricalmap/maplibre-gl-dates) definiert die Zeitkonvention – 0,0 = 1 v. Chr., 1,0 = 1 n. Chr., proleptisch gregorianisch.",
+  "notes": "Wegen der identischen Jahreszählung können OHM-Vektortiles ohne Umrechnung in unsere Zeit-Engine verwendet werden. Namensnennung ist rechtlich nicht nötig, aber als Dankeschön an die Community erwünscht."
+}

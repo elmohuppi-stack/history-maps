@@ -4,6 +4,8 @@
 
 > Status: Konzeptphase · Konzept in [konzept.md](konzept.md) · Originalideen in [idee.md](idee.md)
 
+[![Datenquellen prüfen](https://github.com/elmohuppi-stack/history-maps/actions/workflows/validate.yml/badge.svg)](https://github.com/elmohuppi-stack/history-maps/actions/workflows/validate.yml)
+
 ---
 
 ## Idee
@@ -41,14 +43,23 @@ SvelteKit 2 · TypeScript · Vite · **MapLibre GL JS 6.22** (Globe nativ) · Tu
 | [historical-basemaps](https://github.com/aourednik/historical-basemaps) | GPL-3.0 | Zeitschnitte 123.000 v. Chr. → 2012, GeoJSON, EPSG:4326 |
 | [WhenAtlas](https://whenatlas.com/dataset) | CC BY 4.0 | 2.072 Entities mit Zeitextent und Quellen je Datensatz |
 | [Glottolog 5.4](https://glottolog.org) | CC BY 4.0 | Sprachräume, automatisch abgeleitet |
-| Cliopatria | CC BY 4.0 *(noch am Original zu verifizieren)* | politische Gebilde weltweit |
-| [OpenHistoricalMap](https://www.openhistoricalmap.org) | ODbL / CC0 | Kleinterritorien, v. a. Deutschland |
+| [Cliopatria](https://doi.org/10.1038/s41597-025-04516-9) | CC BY 4.0 *(Artikel belegt, Datensatzdownload offen)* | politische Gebilde 3400 v. Chr. → 2024, Bennett/Mutch/Turchin et al. 2025 |
+| [OpenHistoricalMap](https://www.openhistoricalmap.org) | CC0 | Kleinterritorien, v. a. Deutschland; gleiche Jahreszählung wie das Zeitmodell |
+| [Atlas Pi](https://atlaspi.it) | Apache-2.0 | Konfidenzwert je Datensatz, `/v1/where-was`; Herkunft der Geometrien ungeklärt |
 | Wikidata | CC0 | Herrscher, Ereignisse, Biografien |
-| GBIF | CC BY je Datensatz | Fossilbelege Gattung *Homo* |
+| GBIF | je Datensatz | Fossilbelege Gattung *Homo* |
 
-> Die Lizenz des Datensatzes ist nicht die Lizenz dieses Codes. Trennung und Prüfung sind in [konzept.md § 3.1 und § 6](konzept.md) dokumentiert.
+> Die Lizenz des Datensatzes ist nicht die Lizenz dieses Codes. Verbindlich ist die Registry in [`data/licenses/`](data/licenses/) – ein JSON-Eintrag pro Quelle mit Verifikationsstand. `npm run validate` prüft die Regeln (NC- und ND-Material verbietet sich für die öffentliche App), `npm run attribution` erzeugt die Namensnennung für Kartenfuß und Impressum aus denselben Dateien.
 
 ## Start
+
+Zuerst die Datenquellen-Prüfung (läuft auch in CI):
+
+```bash
+npm install
+npm run validate      # 9 Datensätze: Schema, Lizenzregeln, Aktualität der Attribution
+npm run attribution   # erzeugt data/licenses/ATTRIBUTION.md neu
+```
 
 Der Spike beweist den Kern mit bereits verifizierten Daten – zwei Dateien, ein Slider, ein Cross-Fade:
 
@@ -63,16 +74,26 @@ curl -LO https://raw.githubusercontent.com/aourednik/historical-basemaps/master/
 
 Danach: [konzept.md § 8](konzept.md).
 
-## Geplante Struktur
+## Stand im Repo
 
 ```
-apps/migration/   Modul 1: 300 ka → heute
-apps/atlas/       Modul 2: 3400 v. Chr. → heute
-packages/core/    Zeit-Engine · Konfidenz · Tour-Schema
-packages/map/     MapLibre-Wrapper, Globe ⇄ Mercator, Layer-Fabrik
-packages/ui/      Zeitregler, Ebenen-Panel, Detail-Panel, Quellenfuß
-data/             snapshots/ corridors/ evidence/ tours/ licenses/ id-map.json
-scripts/          ingest/ validate/ build/
+konzept.md          Ideen-Review, Produktkonzept, Datenmodell, Technik, Roadmap
+idee.md             Originalidee (unverändert überliefert)
+data/licenses/      Lizenz-Registry: 1 JSON pro Datensatz + ATTRIBUTION.md (generiert)
+schema/             dataset-license.schema.json
+scripts/            validate.mjs (Regeln + Drift), attribution.mjs (erzeugt ATTRIBUTION.md)
+.github/workflows/  validate.yml – läuft bei Push und PR
+```
+
+Geplant, noch nicht vorhanden:
+
+```
+apps/migration/     Modul 1: 300 ka → heute
+apps/atlas/         Modul 2: 3400 v. Chr. → heute
+packages/core/      Zeit-Engine · Konfidenz · Tour-Schema
+packages/map/       MapLibre-Wrapper, Globe ⇄ Mercator, Layer-Fabrik
+packages/ui/        Zeitregler, Ebenen-Panel, Detail-Panel, Quellenfuß
+data/snapshots/     corridors/ evidence/ tours/ id-map.json
 ```
 
 ## Verwandte Projekte
@@ -81,4 +102,8 @@ scripts/          ingest/ validate/ build/
 
 ## Lizenz
 
-Noch nicht festgelegt. Geplant wie in History Explorer: **MIT für Code**, **CC BY-SA für Inhalte**, Datenderivate getrennt gekennzeichnet.
+- **Code** (`scripts/`, `schema/`, künftig `apps/` und `packages/`): [MIT](LICENSE)
+- **Eigene Inhalte** (`konzept.md`, Touren, abgeleitete Räume, Kuratierung): [CC BY-SA 4.0](LICENSE-CONTENT.md)
+- **Fremde Kartendaten:** Lizenz des jeweiligen Datensatzes, erfasst in [`data/licenses/`](data/licenses/), Namensnennung generiert nach [`data/licenses/ATTRIBUTION.md`](data/licenses/ATTRIBUTION.md)
+
+Die Aufteilung folgt der Konvention von [History Explorer](https://github.com/elmohuppi-stack/history-explorer). Der entscheidende Unterschied dort wie hier: eine nachgezeichnete historische Grenze ist kein eigenes Werk, deshalb darf die Inhaltslizenz nicht pauschal über Fremdgeometrien gelegt werden.

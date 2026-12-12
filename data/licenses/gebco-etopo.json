@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "gebco-etopo",
+  "type": "dataset",
+  "title": "Höhen- und Tiefenmodelle für Paläo-Küsten (ETOPO / GEBCO)",
+  "maintainers": ["NOAA NCEI", "GEBCO Compilation Group"],
+  "citation": "GEBCO Compilation Group (2024) GEBCO 2024 Grid.",
+  "url": "https://www.gebco.net",
+  "dataUrl": "https://www.ncei.noaa.gov/products/modeling/etopo1",
+  "licenseSpdx": "varies",
+  "licenseUrl": "https://www.gebco.net/other/about_us.html",
+  "commercialUse": "conditional",
+  "attributionRequired": true,
+  "copyleftData": false,
+  "attribution": "Paläo-Küsten berechnet aus ETOPO/GEBCO-Höhenmodell",
+  "usage": "private-research",
+  "limits": [
+    "US-Regierungsdaten (ETOPO) gemeinfrei, GEBCO-Grids mit Anerkennungsauflage – getrennt betrachten",
+    "Eine Kontur bei −120 m ist keine rekonstruierte Eiszeitküste: isostatische Hebung, Eisschilde und Sedimentation fehlen",
+    "Rasterdaten gehören nicht ins Git – Abruf über scripts/ingest/, Ableitungen als GeoJSON schon"
+  ],
+  "verified": false,
+  "notes": "Die konkreten Lizenz- und Anerkennungsformulierungen wurden in dieser Sitzung nicht am Original geprüft (aufruf blockiert). Vor Verwendung in der App Terms of Use beider Anbieter dokumentieren. Ergebnis-Ableitungen (data/paleo/*.geojson) sind eigene Werke; die Nennung des Höhenmodells bleibt trotzdem Pflicht."
+}

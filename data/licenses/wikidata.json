@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "wikidata",
+  "type": "api",
+  "title": "Wikidata",
+  "maintainers": ["Wikimedia Foundation", "Wikidata Contributors"],
+  "url": "https://www.wikidata.org",
+  "dataUrl": "https://query.wikidata.org/sparql",
+  "licenseSpdx": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "commercialUse": "yes",
+  "attributionRequired": false,
+  "copyleftData": false,
+  "attribution": "Personen und Herrscher: Wikidata (CC0)",
+  "usage": "app",
+  "layers": ["persons", "rulers", "event-links"],
+  "limits": [
+    "Zeitangaben zu Herrschaftsantritten sind teils widersprüchlich oder auf Jahresgenauigkeit gerundet",
+    "Lückenhaft außerhalb Europas und des Mittelmeerraums",
+    "SPARQL-Abfragen dürfen die öffentlichen Endpunkte nicht belasten – Ergebnisse cachen und nur periodisch aktualisieren"
+  ],
+  "verified": false,
+  "notes": "CC0 für die strukturierten Daten ist bei Wikimedia dokumentiert; in dieser Sitzung wurde die Aussage nicht am Original abgerufen (konzept.md § 3.1 stützt sich auf die allgemeine Dokumentationslage). Für die App relevant: Wikipedia-Artikeltexte sind davon getrennt und stehen unter CC BY-SA – Zitate aus Artikeln erfordern diese Lizenz."
+}

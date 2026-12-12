@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "atlas-pi",
+  "type": "api",
+  "title": "Atlas Pi – historische Geografie als REST-API",
+  "maintainers": ["AtlasPi"],
+  "url": "https://atlaspi.it",
+  "dataUrl": "https://atlaspi.it/v1/snapshot/1250",
+  "version": "6.99.97",
+  "licenseSpdx": "Apache-2.0",
+  "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+  "commercialUse": "yes",
+  "attributionRequired": true,
+  "copyleftData": false,
+  "attribution": "Politische Entitäten und Konfidenzwerte: Atlas Pi (atlaspi.it), Apache-2.0",
+  "usage": "private-research",
+  "layers": ["polity-snapshot-candidate", "events-candidate", "rulers-candidate"],
+  "limits": [
+    "Apache-2.0 laut Anbieterseite belegt, aber nur für Code/API – die Lizenz der zugrunde liegenden Geometrien ist ungeklärt (vermutlich Cliopatria- und Atlantenabgeleitet)",
+    "Kein unabhängiger Nachweis der Datenherkunft gefunden; GitHub-Repository in dieser Sitzung nicht auffindbar",
+    "Laufzeit-Abhängigkeit von einem Drittanbieter-Host kollidiert mit dem statischen MVP (konzept.md § 4.3)",
+    "Snapshot-Jahre liefern unregelmäßig viele Objekte (1250: 299)"
+  ],
+  "verified": false,
+  "notes": "Wichtigster Fund bei der Quellenrecherche: als einziger geprüfter Datensatz trägt jedes Objekt ein Feld confidence_score (beobachtet 0,4–0,95) und einen status confirmed | uncertain | disputed (1250: 206/81/12) sowie sources[] mit Zitaten. Endpunkte /v1/snapshot/{year}, /v1/nearby und /v1/where-was entsprechen exakt Funktion F10 aus konzept.md. Empfehlung: nicht zur Laufzeit abhängen, sondern in Abständen in data/ herunterladen und mit eigener Quellenzeile versionieren – dafür ist die Apache-2.0-Weitergabe geeignet. Vor Nutzung die Datenprovenienz beim Betreiber klären (konzept.md § 4.1 behauptete, keine Quelle liefere Konfidenz – das ist durch diesen Fund zu präzisieren, nicht zu streichen: eine Quelle liefert sie, die Kuratierung eigener Konfidenz bleibt aber nötig, weil die Werte fremde Interpretation sind)."
+}

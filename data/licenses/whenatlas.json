@@ -1,0 +1,27 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "whenatlas",
+  "type": "dataset",
+  "title": "WhenAtlas – offener Datensatz historischer Entitäten",
+  "maintainers": ["WhenAtlas"],
+  "url": "https://whenatlas.com/dataset",
+  "dataUrl": "https://whenatlas.com/entities.geojson",
+  "releasedYear": 2025,
+  "licenseSpdx": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.de",
+  "commercialUse": "yes",
+  "attributionRequired": true,
+  "copyleftData": false,
+  "attribution": "Ereignisse und Entitäten: WhenAtlas (whenatlas.com), CC BY 4.0",
+  "usage": "app",
+  "layers": ["events", "persons", "polity-time-extents"],
+  "limits": [
+    "Geometrie meist Punkt, nur bei Konflikten Polygon – keine Flächen für Areale",
+    "2.072 Entities ist für 5.000 Jahre Weltgeschichte dünn",
+    "Boundary-Daten stammen dort aus Cliopatria und OpenHistoricalMap, Attribution muss kumuliert werden"
+  ],
+  "verified": true,
+  "accessed": "2026-12-12",
+  "verificationNote": "Datenseite abgerufen: CC BY 4.0, Umfang (2.072 Entities, 6.468 Relationen), Schema mit properties.start/end (BCE negativ), precision und sources[] je Datensatz.",
+  "notes": "Der zeitextent mit precision-Feld und Quellenarray ist fast genau das Evidenzmodell aus konzept.md § 3.4 – deshalb hier als Referenzschema übernommen."
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "historical-basemaps",
+  "type": "dataset",
+  "title": "Historical basemaps – world country and cultural-region boundaries",
+  "maintainers": ["Antonin Ourednik"],
+  "url": "https://github.com/aourednik/historical-basemaps",
+  "dataUrl": "https://github.com/aourednik/historical-basemaps/tree/master/geojson",
+  "releasedYear": 2019,
+  "licenseSpdx": "GPL-3.0-or-later",
+  "licenseUrl": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "commercialUse": "conditional",
+  "attributionRequired": true,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "copyleftData": true,
+  "attribution": "Kartengrenzen: Antonin Ourednik, Historical Basemaps (GPL-3.0)",
+  "usage": "app",
+  "layers": ["political-snapshots", "cultural-regions", "historic-places"],
+  "limits": [
+    "BORDERPRECISION ist praktisch überall 1 und trägt keine Information",
+    "type-Feld ist in world_bc3000 bei 122 von 138 Features null",
+    "teilweise ~20 km Versatz laut Repository-Hinweis",
+    "Generalisierung für Weltmaßstab, nicht für Regional Karten"
+  ],
+  "verified": true,
+  "accessed": "2026-12-12",
+  "verificationNote": "Lizenztext im Repository ausgelesen (GNU GPL v3), Dateistruktur und Properties per HTTP geprüft.",
+  "notes": "GPL bezieht sich auf das Repository inklusive der Daten. Für eine Karten-App heißt das: eigene Generalisierungen und Ableitungen als abgeleitetes Material kennzeichnen und die Lizenzkette in data/licenses/ mitführen. Code der App bleibt davon unberührt, solange er die Daten nicht einbettet, sondern zur Laufzeit lädt."
+}

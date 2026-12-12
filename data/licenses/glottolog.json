@@ -1,0 +1,29 @@
+{
+  "$schema": "../../schema/dataset-license.schema.json",
+  "id": "glottolog",
+  "type": "dataset",
+  "title": "Glottolog 5.4 – Katalog der Sprachen und Sprachfamilien",
+  "maintainers": ["Harald Hammarström", "Robert Forkel", "Martin Haspelmath", "Sebastian Bank"],
+  "citation": "Hammarström, H., Forkel, R., Haspelmath, M. & Bank, S. (2026). Glottolog 5.4. Leipzig: Max Planck Institute for Evolutionary Anthropology.",
+  "doi": "10.5281/zenodo.596479",
+  "url": "https://glottolog.org",
+  "dataUrl": "https://github.com/glottolog/glottolog",
+  "releasedYear": 2026,
+  "licenseSpdx": "CC-BY-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "commercialUse": "yes",
+  "attributionRequired": true,
+  "copyleftData": false,
+  "attribution": "Sprachräume: Glottolog 5.4 (Hammarström, Forkel, Haspelmath & Bank), CC BY 4.0",
+  "usage": "app",
+  "layers": ["language-areas-derived"],
+  "limits": [
+    "Punkte markieren dokumentierte Verbreitung, keine Flächen – Areale sind eigene Ableitung und damit eigenes Kuratierungsprodukt",
+    "Zeitschichten fehlen: die Klassifikation ist weitgehend synchron (Gegenwart)",
+    "Konfidenz der abgeleiteten Flächen ist daher maximal Stufe C"
+  ],
+  "verified": true,
+  "accessed": "2026-12-12",
+  "verificationNote": "Startseite abgerufen: 'licensed under a Creative Commons Attribution 4.0 International License', Daten im Git-Repo glottolog/glottolog, Version 5.4.",
+  "notes": "Die aus Glottolog abgeleiteten Sprach- und Kulturräume sind ein eigenständiges Werk und stehen unter unserer CC BY-SA-Inhaltslizenz; die Punkt-Daten bleiben mit CC-BY-Nennung verlinkt (data/licenses/README.md, Regel 3)."
+}
