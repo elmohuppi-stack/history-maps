@@ -30,7 +30,7 @@ Beide teilen sich Zeit-Engine, Layer-Store, Evidenzmodell und Tour-Format. Ein B
 - **Konfidenz steckt in der Form**, nicht nur in der Farbe: Volllinie, Schraffur, Punktlinie, 30 % Deckkraft.
 - **„Wie wissen wir das?" als eigene Ansicht** – die Karten- und die Belegebene sind dieselben Objekt-IDs, nur andere Geometrie.
 - **Herrschaftszonen statt Grenzlinien**: Kernland, Kontrollzone, Tributzone, Einflusszone. Ein antikes Reich hatte keine Grenze, und eine gezogene Linie behauptet eine Präzision, die es nicht gab.
-- **Paläo-Küsten sind berechnet, nicht gezeichnet** – Meerespiegel −120 m ergibt Sunda, Sahul, Beringia und Doggerland als Konturen.
+- **Paläo-Küsten sind berechnet, nicht gezeichnet** – Meeresspiegel −120 m ergibt Sunda, Sahul, Beringia und Doggerland als Konturen.
 
 ## Technik (Kurzfassung)
 
