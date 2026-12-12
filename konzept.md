@@ -2,6 +2,8 @@
 
 > Antwort auf [`idee.md`](./idee.md) — Ideen-Review, Produktkonzept, Datenmodell und Technik-Vorschlag.
 > Stand: 2026-12-12 · Arbeitsname: **Chronosphere**
+>
+> Lizenzfragen sind seit der Quellenrecherche dokumentiert und maschinenlesbar: [`data/licenses/`](data/licenses/), geprüft von `npm run validate`.
 
 **Inhalt**
 [0 Kurzfassung](#0-kurzfassung) ·
@@ -195,23 +197,26 @@ Zusätzlich der Modus **"Beweislage"** (F6): blendet alle Flächen aus und zeigt
 | Quelle | Inhalt | Format | Lizenz | Nutzung |
 |---|---|---|---|---|
 | **[historical-basemaps](https://github.com/aourednik/historical-basemaps)** | weltpolitische/kulturelle Grenzen als Zeitschnitte: `world_bc123000`, `bc10000`, `bc8000`, `bc5000`, `bc4000`, `bc3000`, `bc2000` … `world_2012`, plus `places.geojson`. EPSG:4326, LatLon, Dateien <3 MB, mehrsprachige Namensfelder `NAME_[lang]` | GeoJSON | **GPL-3.0** | **Bester Startpunkt.** Deckt *beide* Module ab, inkl. Urgeschichte. `world_bc123000` ist direkt das Jahr 123.000 v. Chr. für Modul 1 |
-| **Cliopatria** | politische Gemeinschaften weltweit, ~3400 v. Chr. → 2024, >1.600 Einheiten; aus Atlanten digitalisiert, zeitliche Dichte ungleich | Shapefile/GeoJSON | **CC BY 4.0** (Sekundärquelle WhenAtlas) | Flaggschiff-Layer Atlas. ⚠️ vor Projektstart am Original verifizieren |
+| **Cliopatria** | politische Gebilde weltweit, 3400 v. Chr. → 2024; Bennett, Mutch, Toleffson … Turchin, *Scientific Data* 12 (12.02.2025) | Shapefile/GeoJSON | **CC BY 4.0** (Crossref-Metadaten des Artikels) | Flaggschiff-Layer Atlas. doi:`10.1038/s41597-025-04516-9`. ⚠️ Lizenz der *Daten* am Download-Speicher noch zu prüfen – nicht mit der Prolog-RDF-Organisation „ClioPatria" verwechseln |
 | **WhenAtlas** | 2.072 publizierte Entities, 6.468 Relationen; `entities.geojson` mit `properties.start` / `.end` / `precision` / `sources[]`; Typen u. a. Polity 1331, Culture/Religion 266, Conflict 98, Unit 95, Person 90, Technology 51 | GeoJSON + CSV | **CC BY 4.0** | Sofort nutzbar: Ereignisse, Personen, Zeiträume **mit Quellenangabe je Datensatz** — genau das Evidenzmodell, das du forderst |
 | **OpenHistoricalMap** | frei editierbare historische Geometrien, detailreicher als Generalatlanten | OSM-PBF / Overpass | ODbL/CC0 (lt. WhenAtlas: CC0) | Für die deutsche Tour (Kleinterritorien) die einzige realistische Detailquelle |
 | **Glottolog 5.4** | Sprach-Languoide mit Familienbaum, Makroarea, Punktgeometrien | CSV/JSON im Git-Repo | **CC BY 4.0** | **automatisch ableitbare Sprach-/Kulturräume** (Konvexhülle bzw. Weighted-Voronoi je Familie + Zeitfenster) — ersetzt Handzeichnen |
 | **GBIF Occurrence API** | Fossilbelege (Gattung *Homo*) als Koordinaten mit Datierung/Basis-of-Record | REST/Download | CC BY je Datensatz | Punktewolke für F6; Belegdichte statt Hypothese |
 | **Wikidata SPARQL** | Herrscher, Ereignisse, Ortskoordinaten (`P582`/`P585`, `P131` …) | JSON | **CC0** | Biografien (F11), Tour-Texte, Ortsabgleich ohne eigene DB |
 | **Paläo-Umwelt** | DEM + Bathymetrie (ETOPO/GEBCO), Meeresspiegelkurven | GeoTIFF → Contour | überwiegend frei | Eiszeitküsten **berechnen** statt zeichnen (4.6) |
+| **Atlas Pi** (`atlaspi.it`) | 1.038 Entitäten, 643 Ereignisse, 1.249 Fundstätten, 107 Dynastieketten; **Konfidenzwert und Status je Datensatz**; REST-Endpunkte `/v1/snapshot/{year}`, `/v1/nearby`, `/v1/where-was` | JSON/GeoJSON, OpenAPI 3.1 | **Apache-2.0** (Anbieterangabe) | Einzige gefundene Quelle mit Konfidenzfeld. Nicht zur Laufzeit abhängen, sondern periodisch herunterladen; **Datenprovenienz ungeklärt** → `usage: private-research` |
 
-> ⚠️ **Hausaufgabe vor der ersten Codezeile:** Cliopatria, WhenAtlas und OHM in den *Originalquellen* auf kommerzielle Nutzbarkeit und Nennungspflicht prüfen; Attribution datensatzgenau in `data/licenses/*.json` erfassen und von der App zur Laufzeit gerendert anzeigen (nicht nur im Impressum).
+> ✅ **Erledigt:** Die Prüfung liegt jetzt als maschinenlesbare Registry in [`data/licenses/`](data/licenses/) – ein JSON-Datensatz pro Quelle mit `licenseSpdx`, `commercialUse`, `verified`, `attribution` und Einschränkungen. `npm run validate` bricht den Build, wenn ein Eintrag die App-Lizenzregeln verletzt (NC/ND bei `usage: "app"`, unbekannte Kommerz-Nutzung, veraltete Attribution). Die gerenderte Kurz- und Langform der Namensnennung erzeugt `npm run attribution` nach `data/licenses/ATTRIBUTION.md`; die App zeigt sie im Kartenfuß, nicht nur im Impressum.
 
 ### 3.2 Zeitmodell — die wichtigste Datendefinition
 
 Einheitliche Basis: **vorzeichenbehaftete Jahreszahl, negativ = v. Chr.**, plus Präzision.
 
 ```ts
-/** 0 = 1 n. Chr., -1 = 1 v. Chr. (astronomische Zählung: vermeidet die typischen
- *  Off-by-one-Fehler an der v./n.-Chr.-Grenze; erst die Anzeige rechnet "1 v. Chr."). */
+/** Zeitmodell = astronomische Zählung, deckungsgleich mit OpenHistoricalMap
+ *  (start_decdate/end_decdate): 1 = 1 n. Chr., 0 = 1 v. Chr., -1 = 2 v. Chr.
+ *  Vermeidet die Off-by-one-Fehler an der v./n.-Chr.-Grenze; erst die Anzeige
+ *  formt daraus "1 v. Chr." (es gibt kein Jahr 0 im Kalender). */
 export type Year = number;
 
 export interface TimeExtent {
@@ -252,9 +257,10 @@ export interface GeoFeature {
 
 ```jsonc
 // data/sources.json
-{ "id": "clio-2024", "title": "ClioPatria: political communities worldwide",
-  "authors": "Lalande et al.", "year": 2024, "url": "https://…",
-  "license": "CC-BY-4.0", "verified": false,
+{ "id": "clio-2025", "title": "Cliopatria – a geospatial database of world-wide political entities from 3400 BCE to 2024 CE",
+  "authors": "Bennett, Mutch, Toleffson et al. (incl. Turchin)", "year": 2025,
+  "doi": "10.1038/s41597-025-04516-9", "url": "https://doi.org/10.1038/s41597-025-04516-9",
+  "license": "CC-BY-4.0", "verified": false,   // Artikel ja, DatensatzDownload offen – siehe data/licenses/
   "method": "Digitalisierung historischer Atlanten, räumliche Abstimmung",
   "knownLimits": ["Zeitdichte ungleichmäßig", "Grenzlinien der Antike sind anachronistisch"] }
 
@@ -301,7 +307,8 @@ Zusätzlich **Paläo-Küstenszenen** bei −125000, −71000, −45000, −26500
 Gemessen (nicht geraten) an `world_bc3000.geojson` und `world_1500.geojson`:
 
 1. **Die Dateien sind klein:** 138 bzw. 230 Features, **789 KB / 1,15 MB**, Geometrien durchgehend `MultiPolygon`, CRS `urn:ogc:def:crs:OGC:1.3:CRS84` (= WGS84 Lon/Lat, direkt MapLibre-kompatibel). → **MVP braucht keine Vektortiles und keinen Tile-Server.** Statische GeoJSON-Dateien vom CDN reichen, selbst bei 60+ Snapshots (~60 MB gesamt, lädst du aber nie alle).
-2. **`BORDERPRECISION` ist wertlos:** Der Wert ist in `bc3000` bei allen 138 Features `1`, in `1500` bei 228/230 (`3` nur zweimal). Das existierende Qualitätsfeld trägt also **keine** Information. Ebenso ist `type` in `bc3000` bei 122/138 Features `null`. → **Die Konfidenzstufe (F4) muss eine eigene, kuratierte Schicht sein** — sie lässt sich nicht aus dem Datensatz erben. Das ist die wichtigste Erkenntnis des Daten-Checks und realistisch die halbe redaktionelle Arbeit.
+2. **`BORDERPRECISION` ist wertlos:** Der Wert ist in `bc3000` bei allen 138 Features `1`, in `1500` bei 228/230 (`3` nur zweimal). Das existierende Qualitätsfeld trägt also **keine** Information. Ebenso ist `type` in `bc3000` bei 122/138 Features `null`. → **Die Konfidenzstufe (F4) muss eine eigene, kuratierte Schicht sein** — aus `historical-basemaps` und Cliopatria lässt sie sich nicht erben. Das ist die wichtigste Erkenntnis des Daten-Checks und realistisch die halbe redaktionelle Arbeit.
+   *Präzisierung nachträglicher Quellenrecherche:* Ein Datensatz liefert doch Konfidenzwerte je Objekt — **Atlas Pi** (`confidence_score` 0,4–0,95, `status` confirmed/uncertain/disputed, Apache-2.0 laut Anbieter). Das ändert die Schlussfolgerung nicht, sondern verschärft sie: fremde Konfidenzwerte sind deren Interpretation, und unsere Stufe D („zwei Publikationen widersprechen einander") bildet kein Feld eines Drittanbieters ab. Wir übernehmen Atlas-Pi-Werte als **Ausgangspunkt** mit eigener Quelle, nicht als Antwort.
 
 Vorhandene Properties, die wir nutzen können: `NAME`, `ABBREVN`, `SUBJECTO`, `PARTOF`, `weblnks`; in `places.geojson` zusätzlich `wikidata`, `wikipedia`, `inhabitedSince`, `inhabitedUntil` (direkt für F10/F11 brauchbar).
 
@@ -311,6 +318,7 @@ Vorhandene Properties, die wir nutzen können: `NAME`, `ABBREVN`, `SUBJECTO`, `P
 |---|---|---|---|
 | Framework | **SvelteKit 2 + TS 5 + Vite** | Next.js/React 19, Astro+Islands | Svelte: ~15–25 KB App-Grundgewicht, `adapter-static` → komplette App auf Netlify/Cloudflare-Pages, kein Server; Zeitregler-Interaktion lebt im Client, SSR bringt hier nichts |
 | Karte | **maplibre-gl 6.22.0** (BSD-3) | Mapbox GL v1 (veraltet), deck.gl | Globe nativ, `GlobeControl`, `CustomLayerInterface`, aktive Community; deck.gl lohnt erst für Partikel-Overlays >50.000 |
+| Zeitfilter | **eigene Schicht (4.5/4.6)**, für OHM-Kacheln zusätzlich `@openhistoricalmap/maplibre-gl-dates` (CC0, benötigt MapLibre ≥ 5.6) | eigener Stilfilter für alle Fälle | das Plugin filtert pro Stil-Layer nach `start_decdate`/`end_decdate` und spart für OHM-Daten Arbeit; unsere Cross-Fade-Logik für Generalatlanten ersetzt es nicht |
 | Geometrie | **@turf/turf 7**, `polygon-clipping` | jsts | Puffer/Zonen, Union für Cross-Fade, Schraffur-Geometrien |
 | Konturen/Zeitskalen | **d3-scale + d3-geo/d3-contour** | eigene Formeln | `scalePow`/Piecewise für nichtlineare Zeit, Küstenkonkaven aus Raster |
 | Räumlicher Index | **rbush** im Web Worker | kdbush | Punkt-in-Polygon-Kandidaten, Feature-Suche ohne Backend |
@@ -610,8 +618,8 @@ Vollständige Weltabdeckung jeder Epoche · eigene Grenz-Digitalisierung · Echt
 
 | Risiko | W | F | Gegenmaßnahme |
 |---|---|---|---|
-| Konfidenz-Kuratierung unterschätzt (4.1 zeigt: keine Quelle liefert sie) | **hoch** | mittel | Feld `confidence` ab Tag 1 Pflicht; Validierung bricht Build ohne Quellenbezug; Start mit 40 statt 400 Objekten |
-| Lizenzfalle Cliopatria/OHM (sekundär zitiert) | mittel | **hoch** | M2-Blocker: Original-Lizenzen prüfen, `data/licenses/`, Attribution im Viewport; notfalls nur `historical-basemaps` + WhenAtlas |
+| Konfidenz-Kuratierung unterschätzt (4.1 zeigt: die Grenzdatensätze liefern keine) | **hoch** | mittel | Feld `confidence` ab Tag 1 Pflicht; Validierung bricht Build ohne Quellenbezug; Start mit 40 statt 400 Objekten; Atlas-Pi-Werte nur als Ausgangspunkt |
+| Lizenzfalle Cliopatria/OHM | mittel | **hoch** | Registry in `data/licenses/` + `npm run validate` in CI; offener Punkt bleibt der Cliopatria-Datensatzdownload und die Atlas-Pi-Provenienz |
 | GPL-3.0-Datensatz + eigene App-Code-Lizenz | mittel | niedrig | Daten und Code trennen (eigene Verzeichnisse, keine Derivate im Quelltext veröffentlichen), Repo-Lizenz bewusst wählen (z. B. MIT für Code, CC BY für Daten) |
 | „Karte = Wahrheit"-Wahrnehmung bei antiken Reichen | **hoch** | mittel | Zonendarstellung statt Linien (1.2), Standardeinblendung „Grenzen sind wissenschaftliche Näherungen", Quellen pro Objekt |
 | Performance beim Sliden über 300 ka | mittel | mittel | Budgets 4.10; zwei Quellen; keine `setData`-Aufrufe in Frames |
@@ -654,7 +662,7 @@ Dann exakt die vier Dinge aus 4.5/4.6 testen: **zwei Quellen, ein Slider, Cross-
 
 | Prüfen | Wo | Warum kritisch |
 |---|---|---|
-| Cliopatria-Lizenz und Download | Nature-Data-Artikel / Originalrepo | M2 steht oder fällt damit (3.1: nur sekundär als CC BY 4.0 belegt) |
+| Cliopatria-Lizenz **der Datensatz-Dateien** und Download-Speicher | OSF-Projekt / Preprint `10.31235/osf.io/24wd6` | Artikel ist CC BY 4.0 (Crossref) ✅, aber die Form der Datenverteilung und damit unsere Weitergabepflichten sind noch nicht geklärt |
 | Zahlenangaben in `idee.md` (1.600 Polities, 3400 v. Chr.–2024) | Originalpublikation | zitierte Annahme aus dem Prompt-Dokument, nicht verifiziert |
 | aktuelle Datierungen (Madjedbebe, White Sands, Beringia) | Reviews 2024–2026 | Seed-Inhalte aus 3.5 müssen zitierfähig sein |
 
@@ -675,8 +683,9 @@ Dann exakt die vier Dinge aus 4.5/4.6 testen: **zwei Quellen, ein Slider, Cross-
 | Snapshot-Größen 789 KB / 1,15 MB; 138 / 230 Features; alles `MultiPolygon` | ✅ gemessen |
 | Glottolog **5.4**, **CC BY 4.0**, Daten im Git-Repo `glottolog/glottolog` | ✅ Website |
 | WhenAtlas **CC BY 4.0**, 2.072 Entities / 6.468 Relationen, `entities.geojson` mit `start`/`end`/`precision`/`sources[]`, negative Jahre für BCE | ✅ Dataset-Seite |
-| Cliopatria **CC BY 4.0** | ⚠️ nur über WhenAtlas belegt → prüfen |
-| OpenHistoricalMap **CC0** | ⚠️ dito |
+| Cliopatria **CC BY 4.0** | ✅ Artikel-Lizenz über Crossref belegt (`10.1038/s41597-025-04516-9`, *Scientific Data* 2025); ⚠️ Lizenz der Dateien am Download-Speicher offen |
+| OpenHistoricalMap **CC0** | ✅ Org-Profil: „dedicated to the public domain" |
+| Atlas Pi **Apache-2.0**, Konfidenz je Datensatz | ✅ live getestet (`/v1/snapshot/1250`: 299 Entities, `confidence_score` 0,4–0,95, status 206/81/12); ⚠️ Datenherkunft offen |
 | CLI-Umgebung: Node 22.22.1, npm 9.2.0, Python 3.14.4, **kein** GDAL/tippecanoe/Docker | ✅ geprüft → begründet die npm-only-Pipeline |
 | Paläo-Küsten per Kontur, HRR-Territorienzahl, aDNA-/Datierungsangaben | ⚠️ Fachwissen, mit Konfidenz markiert, vor Veröffentlichung belegen |
 
@@ -687,8 +696,9 @@ Dann exakt die vier Dinge aus 4.5/4.6 testen: **zwei Quellen, ein Slider, Cross-
 [Glottolog 5.4](https://glottolog.org) (CC BY 4.0) ·
 [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) (BSD-3) ·
 [Genes Media: Sapiens-Migrationen](https://www.genes.media/sapiens/en/migrations/) (Design-Referenz, kein Datensatz) ·
-Cliopatria (Originalpublikation, **zu verifizieren**) ·
-GBIF Occurrence API · OpenHistoricalMap · Wikidata SPARQL
+Cliopatria – Bennett, J. S., Mutch, E. et al., *Scientific Data* 12 (2025), doi:10.1038/s41597-025-04516-9 (**Artikel CC BY 4.0 über Crossref belegt; Datensatzdownload zu prüfen**) ·
+[Atlas Pi](https://atlaspi.it) (Apache-2.0, Konfidenz je Datensatz) ·
+GBIF Occurrence API · OpenHistoricalMap (CC0) · Wikidata SPARQL
 
 
 
